@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Would You Date Me?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #FAEEE6;
+        }
+        #content {
+            border: 1px solid transparent;
+            background-color: #FFC0CB;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            padding: 20px;
+            text-align: center;
+        }
+        #yesButton, #noButton {
+            font-size: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            transition: 0.3s;
+            padding: 15px;
+            border: none;
+            cursor: pointer;
+            margin: 10px;
+        }
+        #yesButton {
+            background-color: #4CAF50; /* Green */
+            color: white;
+        }
+        #noButton {
+            background-color: #f44336; /* Red */
+            color: white;
+        }
+        #noButton:disabled {
+            background-color: #ddd;
+            color: #666;
+            box-shadow: none;
+        }
+        #yesButton:hover, #noButton:hover {
+            box-shadow: 0 12px 20px 0 rgba(0,0,0,0.24), 0 17px 50px 0 rgba(0,0,0,0.19);
+        }
+
+        .heart {
+            position: fixed;
+            top: -100px;
+            width: 100px;
+            height: 100px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.6"><path fill="#FF0000" d="M16 29.6c-1-.6-21-12.6-16-20C5.7 5.6 10.3 4 16 11c5.7-7 10.3-5.4 16-2.6 5 7.4-15 19.6-16 20z"/></svg>');
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* konfeti */
+        .confetti {
+            position: fixed;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            z-index: 9999;
+            border-radius: 2px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <h2 id="question">Bo, Lu suka gak sama gua?</h2>
+        <button id="yesButton">Ya</button>
+        <button id="noButton">Najis</button>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        var noClickCount = 0;
+        var yesButton = document.getElementById('yesButton');
+        var noButton = document.getElementById('noButton');
+        var message = document.getElementById('message');
+
+        noButton.addEventListener('click', function() { // NO button logic
+            noClickCount++;
+            if (noClickCount == 1) {
+                yesButton.style.fontSize = '30px';
+            } else if (noClickCount == 2) {
+                this.style.fontSize = '10px';
+                yesButton.style.fontSize = '40px';
+            } else if (noClickCount == 3) {
+                yesButton.style.fontSize = '90px';
+                this.style.fontSize = '7px';
+            } else if (noClickCount >= 4 && noClickCount < 15) {
+                this.style.position = 'absolute';
+                this.style.left = Math.random() * window.innerWidth + 'px';
+                this.style.top = Math.random() * window.innerHeight + 'px';
+                if (noClickCount >= 10) {
+                    message.innerText = 'boong ah?';
+                    message.style.position = 'absolute';
+                    message.style.left = this.style.left;
+                    message.style.top = parseFloat(this.style.top) + 50 + 'px';
+                }
+            } else if (noClickCount == 15) {
+                message.innerText = 'Oh No! You broke the button :c';
+                this.disabled = true;
+                this.style.color = "grey"; // fix bug
+            }
+        });
+
+        // 🎉 Konfeti pas YES diklik
+        yesButton.addEventListener('click', function() {
+            message.innerText = "terimakasih ya 🥰";
+
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        });
+
+        function createConfetti() {
+            let confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            document.body.appendChild(confetti);
+
+            // posisi random
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+
+            // warna random
+            let colors = ["#f44336", "#4CAF50", "#2196F3", "#FFC107", "#FF69B4", "#9C27B0"];
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // ukuran random
+            let size = Math.random() * 8 + 5;
+            confetti.style.width = size + "px";
+            confetti.style.height = size + "px";
+
+            // animasi jatuh
+            confetti.animate([
+                { transform: `translateY(0px) rotate(0deg)`, opacity: 1 },
+                { transform: `translateY(${window.innerHeight}px) rotate(${Math.random()*360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 2000 + 2000,
+                easing: "ease-out",
+                iterations: 1
+            });
+
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
